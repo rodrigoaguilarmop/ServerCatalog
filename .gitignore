@@ -1,0 +1,29 @@
+# Dependencias
+node_modules/
+
+# Temporales
+tmp/
+temp/
+*.tmp
+*.temp
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+
+# Secretos
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials.json
+secrets/
+
+# Datos locales generados durante la ejecución
+data/*.json
+!data/*.example.json
+
+# Cobertura generada por el ejecutor de pruebas
+coverage/

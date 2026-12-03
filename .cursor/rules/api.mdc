@@ -1,0 +1,49 @@
+---
+description: Contrato y validación de la API REST de servidores
+globs: src/**/*.js,server.js,app.js
+alwaysApply: false
+---
+
+# API de servidores
+
+JSON sobre `/api/servidores`. Sin autenticación ni datos reales.
+
+El modelo es `id`, `nombre`, `ip`, `sistemaOperativo`, `ambiente` y `estado`. No existe el campo `hostname`.
+
+## Operaciones
+
+- `GET /api/servidores` lista. El query `q` busca en nombre e IP. El query opcional `ambiente` acepta Desarrollo, QA o Producción; otro valor responde 400.
+- `GET /api/servidores/:id` devuelve uno, o 404 si no existe.
+- `POST /api/servidores` crea y responde 201.
+- `PUT /api/servidores/:id` reemplaza los campos editables y conserva el `id`, o 404.
+- `DELETE /api/servidores/:id` elimina y responde 204, o 404.
+
+## Validación
+
+Obligatorios: `nombre`, `ip`, `sistemaOperativo`, `ambiente` y `estado`.
+
+- `nombre`: texto de 1 a 80 caracteres.
+- `ip`: IPv4 con octetos de 0 a 255.
+- `sistemaOperativo`: Windows, Linux u Otro.
+- `ambiente`: Desarrollo, QA o Producción.
+- `estado`: Operativo, Mantención o Fuera de servicio.
+- Nombre duplicado, sin distinguir mayúsculas: 409.
+- IP duplicada: 409.
+- Cuerpo inválido o campos de más: 400 y `{ errores: string[] }`.
+- El `id` lo genera el servidor. Ignorarlo si viene en el cuerpo.
+- No escribir el JSON si la validación falla.
+
+## Persistencia
+
+Un archivo JSON. Si no existe, se inicializa desde el ejemplo sin sobrescribir datos ya presentes. Leer al consultar y escribir el arreglo completo tras cada alta, edición o baja exitosa.
+
+## Ejemplo
+
+```js
+function validarServidor(body) {
+  const errores = [];
+  if (!body.nombre?.trim()) errores.push("El nombre es obligatorio.");
+  if (!esIpv4(body.ip)) errores.push("La dirección IP no es válida.");
+  return errores;
+}
+```

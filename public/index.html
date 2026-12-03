@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ServerCatalog</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="encabezado">
+      <div class="contenedor">
+        <h1>ServerCatalog</h1>
+        <p>Catálogo de servidores informáticos</p>
+      </div>
+    </header>
+
+    <main class="contenedor" id="contenido">
+      <section class="indicadores" aria-label="Resumen del catálogo">
+        <article class="tarjeta indicador">
+          <p class="indicador-valor" id="indicador-total">0</p>
+          <p class="indicador-titulo">Total de servidores</p>
+        </article>
+        <article class="tarjeta indicador">
+          <p class="indicador-valor indicador-operativo" id="indicador-operativos">0</p>
+          <p class="indicador-titulo">Servidores operativos</p>
+        </article>
+        <article class="tarjeta indicador">
+          <p class="indicador-valor indicador-mantencion" id="indicador-mantencion">0</p>
+          <p class="indicador-titulo">Servidores en mantención</p>
+        </article>
+      </section>
+
+      <section class="tarjeta panel" aria-labelledby="titulo-listado">
+        <div class="panel-barra">
+          <h2 id="titulo-listado">Servidores</h2>
+          <form id="formulario-busqueda" class="busqueda" role="search">
+            <div class="campo-busqueda">
+              <label for="q">Buscar por nombre o IP</label>
+              <input id="q" name="q" type="search" placeholder="Nombre o dirección IP" autocomplete="off">
+            </div>
+            <div class="campo-busqueda">
+              <label for="filtro-ambiente">Ambiente</label>
+              <select id="filtro-ambiente" name="ambiente">
+                <option value="">Todos</option>
+                <option>Desarrollo</option>
+                <option>QA</option>
+                <option>Producción</option>
+              </select>
+            </div>
+          </form>
+          <button type="button" class="primario" id="nuevo">Nuevo servidor</button>
+        </div>
+
+        <p id="mensaje" class="mensaje" hidden></p>
+
+        <div class="tabla-contenedor" id="contenedor-tabla">
+          <table>
+            <caption class="solo-lector">Servidores registrados</caption>
+            <thead>
+              <tr>
+                <th scope="col">Nombre</th>
+                <th scope="col">IP</th>
+                <th scope="col">Sistema operativo</th>
+                <th scope="col">Ambiente</th>
+                <th scope="col">Estado</th>
+                <th scope="col">Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="cuerpo-tabla"></tbody>
+          </table>
+        </div>
+        <p id="vacio" class="vacio" hidden></p>
+      </section>
+    </main>
+
+    <footer class="pie">
+      <div class="contenedor">
+        <p>Proyecto académico desarrollado con Cursor. Utiliza datos ficticios.</p>
+      </div>
+    </footer>
+
+    <dialog id="dialogo-formulario" aria-labelledby="titulo-formulario">
+      <form id="formulario-servidor" class="dialogo" novalidate>
+        <h2 id="titulo-formulario">Nuevo servidor</h2>
+        <p class="ayuda">Todos los campos son obligatorios.</p>
+        <ul id="errores-formulario" class="errores" hidden></ul>
+
+        <div class="campo">
+          <label for="nombre">Nombre</label>
+          <input id="nombre" name="nombre" type="text" maxlength="80" autocomplete="off" required>
+        </div>
+        <div class="campo">
+          <label for="ip">Dirección IP</label>
+          <input id="ip" name="ip" type="text" inputmode="decimal" maxlength="15" autocomplete="off" spellcheck="false" required>
+        </div>
+        <div class="campo">
+          <label for="sistemaOperativo">Sistema operativo</label>
+          <select id="sistemaOperativo" name="sistemaOperativo" required>
+            <option value="">Seleccione…</option>
+            <option>Windows</option>
+            <option>Linux</option>
+            <option>Otro</option>
+          </select>
+        </div>
+        <div class="campo">
+          <label for="ambiente">Ambiente</label>
+          <select id="ambiente" name="ambiente" required>
+            <option value="">Seleccione…</option>
+            <option>Desarrollo</option>
+            <option>QA</option>
+            <option>Producción</option>
+          </select>
+        </div>
+        <div class="campo">
+          <label for="estado">Estado</label>
+          <select id="estado" name="estado" required>
+            <option value="">Seleccione…</option>
+            <option>Operativo</option>
+            <option>Mantención</option>
+            <option>Fuera de servicio</option>
+          </select>
+        </div>
+
+        <div class="acciones-dialogo">
+          <button type="button" class="secundario" id="cancelar-formulario">Cancelar</button>
+          <button type="submit" class="primario" id="guardar-formulario">Registrar</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="dialogo-eliminar" aria-labelledby="titulo-eliminar">
+      <div class="dialogo">
+        <h2 id="titulo-eliminar">Eliminar servidor</h2>
+        <p id="texto-eliminar"></p>
+        <div class="acciones-dialogo">
+          <button type="button" class="secundario" id="cancelar-eliminar">Cancelar</button>
+          <button type="button" class="peligro-solido" id="confirmar-eliminar">Eliminar</button>
+        </div>
+      </div>
+    </dialog>
+
+    <script src="app.js"></script>
+  </body>
+</html>

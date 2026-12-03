@@ -1,0 +1,17 @@
+{
+  "name": "servercatalog",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Catálogo local de servidores informáticos con datos ficticios",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=26"
+  },
+  "dependencies": {
+    "express": "^5.3.0"
+  }
+}

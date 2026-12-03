@@ -1,0 +1,31 @@
+---
+description: Pruebas automatizadas con node:test y assert
+globs: test/**/*.js,tests/**/*.js,**/*.test.js
+alwaysApply: false
+---
+
+# Pruebas
+
+- Usar `node:test` y `node:assert/strict`. Sin Jest, Mocha ni otras librerías de test.
+- Ejecutar `node --test` después de cada implementación funcional.
+- Informar el resultado real de esa ejecución. No dar por pasadas pruebas no corridas.
+- Cubrir alta, listado, búsqueda, edición, eliminación y un caso de validación rechazada.
+- Datos ficticios y archivo JSON temporal por prueba. Sin red ni servicios externos.
+- Cada prueba deja el archivo como lo encontró.
+
+## Ejemplo
+
+```js
+const test = require("node:test");
+const assert = require("node:assert/strict");
+
+test("rechaza un servidor sin nombre", async () => {
+  const res = await solicitar("POST", "/api/servidores", {
+    ip: "10.0.0.11",
+    sistemaOperativo: "Linux",
+    ambiente: "Desarrollo",
+    estado: "Operativo",
+  });
+  assert.equal(res.status, 400);
+});
+```
